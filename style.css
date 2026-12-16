@@ -1,0 +1,575 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F5F0FF;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.welcome-container {
+    width: 90%;
+    max-width: 400px;
+    min-height: 450px;
+    background: #30234F;
+    border-radius: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(48, 35, 79, 0.2);
+}
+
+.welcome-container h1 {
+    color: #FFFFFF;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.welcome-container p {
+    color: #D8C9F5;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+button {
+    background: #C9A7F5;
+    color: #30234F;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* Dashboard */
+
+.dashboard {
+    display: none;
+    width: 100%;
+    max-width: 450px;
+    min-height: 100vh;
+    padding: 25px 20px;
+    background: #F5F0FF;
+}
+
+header {
+    margin-bottom: 25px;
+}
+
+header h2 {
+    color: #30234F;
+    font-size: 25px;
+}
+
+header p {
+    color: #887B9F;
+    margin-top: 7px;
+}
+
+.balance-card {
+    background: #30234F;
+    color: white;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 8px 20px rgba(48,35,79,0.15);
+}
+
+.balance-card p {
+    color: #D8C9F5;
+}
+
+.balance-card h1 {
+    font-size: 35px;
+    margin: 12px 0 25px;
+}
+
+.money-details {
+    display: flex;
+    justify-content: space-between;
+}
+
+.money-details span {
+    color: #D8C9F5;
+    font-size: 13px;
+}
+
+.money-details h3 {
+    margin-top: 7px;
+}
+
+.section-title {
+    color: #30234F;
+    margin: 28px 0 15px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.action-buttons button {
+    flex: 1;
+    padding: 14px 8px;
+    font-size: 13px;
+}
+
+.transaction-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    color: #887B9F;
+}
+
+/* Transaction Form */
+
+.form-container {
+    display: none;
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px rgba(48,35,79,0.08);
+}
+
+.form-container h3 {
+    color: #30234F;
+    margin-bottom: 18px;
+}
+
+.form-container label {
+    display: block;
+    color: #625477;
+    margin: 12px 0 7px;
+    font-size: 14px;
+}
+
+.form-container input,
+.form-container select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DDD3EE;
+    border-radius: 10px;
+    outline: none;
+    background: #FAF8FF;
+    font-size: 14px;
+}
+
+.form-container input:focus,
+.form-container select:focus {
+    border-color: #9670CE;
+}
+
+.form-container button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Transaction History */
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid #EEE8F5;
+    gap: 10px;
+}
+
+.transaction-item h4 {
+    color: #30234F;
+    font-size: 14px;
+}
+
+.transaction-item p {
+    color: #998DAA;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.income-text {
+    color: #26965C;
+    font-weight: bold;
+}
+
+.expense-text {
+    color: #D64D61;
+    font-weight: bold;
+}
+
+/* Transaction Delete Button */
+
+.transaction-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.transaction-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.delete-btn {
+    background: #FCE8ED;
+    color: #C43F59;
+    padding: 7px 13px;
+    font-size: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.delete-btn:active {
+    transform: scale(0.95);
+}
+
+/* Monthly Expense Summary */
+
+.summary-box {
+    background: linear-gradient(135deg, #E9DDFB, #F7EEFF);
+    padding: 18px;
+    border-radius: 15px;
+    margin: 12px 0 22px;
+    border: 1px solid #D6C2F2;
+}
+
+.summary-box h4 {
+    color: #594078;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.summary-box p {
+    color: #392454;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Category-wise Expense Breakdown */
+
+.category-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5px;
+    border-bottom: 1px solid #D6C2F2;
+    color: #493363;
+    font-size: 14px;
+}
+
+.category-item strong {
+    color: #392454;
+    font-size: 15px;
+}
+
+.category-item:last-child {
+    border-bottom: none;
+}
+
+/* Monthly Budget Progress Bar */
+
+.budget-bar {
+    width: 100%;
+    height: 13px;
+    background: #E2D5F2;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.budget-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #9672C8, #59377F);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* Budget Warnings */
+
+.budget-warning {
+    color: #C43F59;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.budget-safe {
+    color: #47865D;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Transaction Filter Buttons */
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.filter-buttons button {
+    flex: 1;
+    padding: 10px 5px;
+    background: #E9DDFB;
+    color: #59377F;
+    border: 1px solid #D6C2F2;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.filter-buttons button:active {
+    background: #59377F;
+    color: white;
+    transform: scale(0.97);
+}
+
+/* Transaction Search Box */
+
+.search-box {
+    margin: 12px 0 18px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D6C2F2;
+    border-radius: 12px;
+    background: #F7F2FC;
+    color: #392454;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #8055AD;
+    box-shadow: 0 0 5px #D6C2F2;
+}
+/* Edit Transaction Button */
+
+.edit-btn {
+    background: #E9DDFB;
+    color: #59358C;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.edit-btn:active {
+    background: #D5C0F3;
+}/* Transaction Card Design */
+
+.transaction-item {
+    background: #FFFFFF;
+    border: 1px solid #E9DDFB;
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 10px rgba(48,35,79,0.05);
+}
+
+.transaction-item h4 {
+    color: #30234F;
+    margin-bottom: 5px;
+}
+
+.transaction-item p {
+    color: #80758F;
+    font-size: 13px;
+}/* Transaction Button Layout */
+
+.transaction-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.transaction-right button {
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.transaction-right button:active {
+    transform: scale(0.96);
+}/* Transaction Card Interaction */
+
+.transaction-item {
+    transition: 0.25s ease;
+}
+
+.transaction-item:hover {
+    border-color: #C5A9EC;
+    box-shadow: 0 5px 14px rgba(48,35,79,0.10);
+}/* Mobile-Friendly Transaction Cards */
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.transaction-info {
+    flex: 1;
+    min-width: 120px;
+}
+
+.transaction-right {
+    justify-content: flex-end;
+}/* Toast Notification */
+
+#toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #59358C;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(48,35,79,0.2);
+    display: none;
+    z-index: 1000;
+    text-align: center;
+    width: max-content;
+    max-width: 85%;
+}/* Clear All Transactions Button */
+
+.clear-all-btn {
+    background: #FCE4EC;
+    color: #B4235A;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 15px;
+    cursor: pointer;
+}/* Dark Mode Button */
+
+#darkModeBtn {
+    background: #59358C;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+/* Dark Mode Theme */
+
+body.dark-mode {
+    background: #181522;
+    color: #F5F0FF;
+}
+
+body.dark-mode .dashboard {
+    background: #181522;
+}
+
+body.dark-mode .summary-box,
+body.dark-mode .transaction-box,
+body.dark-mode .form-container {
+    background: #292337;
+    color: white;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background: #393149;
+    color: white;
+    border: 1px solid #66577D;
+}
+
+body.dark-mode .section-title,
+body.dark-mode header p {
+    color: #E5D9F5;
+}/* Brighter Text in Dark Mode */
+
+body.dark-mode header h2,
+body.dark-mode .section-title {
+    color: #EAD7FF !important;
+}
+
+body.dark-mode .summary-box,
+body.dark-mode .summary-box h1,
+body.dark-mode .summary-box h2,
+body.dark-mode .summary-box h3,
+body.dark-mode .summary-box p,
+body.dark-mode .summary-box span,
+body.dark-mode .summary-box strong,
+body.dark-mode .summary-box div {
+    color: #F3E8FF !important;
+}/* Monthly Spending Text in Dark Mode */
+
+body.dark-mode #monthlySummary,
+body.dark-mode #monthlySummary * {
+    color: #F3E8FF !important;
+}/* Export Transactions Button */
+
+#exportBtn {
+    background: #59358C;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 15px;
+    cursor: pointer;
+}/* Student Wallet Footer */
+
+.app-footer {
+    text-align: center;
+    padding: 25px 10px;
+    margin-top: 25px;
+    border-top: 1px solid #D8C4F0;
+    color: #59358C;
+}
+
+.app-footer h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.app-footer p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+/* Footer in Dark Mode */
+
+body.dark-mode .app-footer {
+    color: #EAD7FF;
+    border-top-color: #66577D;
+}/* PWA App Background */
+
+html {
+    background-color: #F5EEFF;
+}
